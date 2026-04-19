@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fort Cafe Cibus — Urun Ishwarpur</title>
+
+  <!-- ════════════════════════════════════════════
+       BOOTSTRAP 5.3  ← THIS IS BOOTSTRAP
+       Provides: grid, navbar, buttons, cards,
+       tabs, forms, badges, utilities
+  ════════════════════════════════════════════ -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS inlined -->
+  <style>
+/* ════════════════════════════════════════════════════
+   style.css  —  Fort Cafe Cibus
+   Custom styles layered ON TOP of Bootstrap 5
+   Bootstrap handles: grid, layout, tabs, utilities
+   This file handles: colors, fonts, animations, branding
+════════════════════════════════════════════════════ */
+
+/* ── CSS VARIABLES (design tokens) ── */
+:root {
+  --green-deep:   #1E3932;
+  --green-mid:    #2D5A4E;
+  --green-light:  #3D7A68;
+  --gold:         #C9A84C;
+  --gold-light:   #E8C87A;
+  --cream:        #F2EFE9;
+  --cream-dark:   #E8E2D8;
+  --dark:         #1A1A1A;
+  --white:        #FFFFFF;
+  --text-muted-dark: rgba(255,255,255,0.55);
+}
+
+/* ── BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+  cursor: none;
+}
+@media (max-width: 768px) { body { cursor: auto; } }
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  position: fixed; width: 12px; height: 12px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s, background .3s, transform .2s;
+}
+#cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s, opacity .3s;
+  opacity: 0.6;
+}
+#cursor.grow   { width: 30px; height: 30px; background: rgba(201,168,76,.4); }
+#cursor-ring.grow { width: 60px; height: 60px; }
+@media (max-width: 768px) { #cursor, #cursor-ring { display: none; } }
+
+/* ── MOBILE MENU ── */
+#mobileMenu {
+  position: fixed; inset: 0;
+  background: var(--green-deep); z-index: 600;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+  transform: translateX(100%);
+  transition: transform .4s cubic-bezier(.77,0,.175,1);
+}
+#mobileMenu.open { transform: translateX(0); }
+#mobileMenu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--white); text-decoration: none;
+  transition: color .25s;
+}
+#mobileMenu a:hover { color: var(--gold); }
+#mobileMenu .mm-phone {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem; font-weight: 500;
+  color: var(--gold) !important;
+}
+#mmClose {
+  position: absolute; top: 24px; right: 24px;
+  font-size: 2rem; color: white; background: none;
+  border: none; cursor: pointer; line-height: 1;
+}
+
+/* ── NAVBAR (extends Bootstrap .navbar) ── */
+.navbar {
+  background: transparent;
+  padding: 0;
+  height: 72px;
+  transition: background .4s, box-shadow .4s, height .3s;
+  z-index: 500;
+}
+.navbar.scrolled {
+  background: var(--green-deep) !important;
+  box-shadow: 0 4px 40px rgba(0,0,0,.25);
+  height: 60px;
+}
+.nav-logo-icon {
+  width: 40px; height: 40px; background: var(--gold);
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  transition: transform .3s;
+}
+.navbar-brand:hover .nav-logo-icon { transform: rotate(15deg) scale(1.1); }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); letter-spacing: .02em; line-height: 1.1;
+}
+.nav-logo-text span {
+  display: block; font-size: .62rem;
+  font-family: 'Outfit', sans-serif; font-weight: 400;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold-light);
+}
+.nav-links-desktop a {
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.8); text-decoration: none;
+  padding: 8px 16px; border-radius: 24px;
+  transition: background .25s, color .25s;
+}
+.nav-links-desktop a:hover {
+  background: rgba(255,255,255,.1); color: var(--white);
+}
+.nav-cta {
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--dark); background: var(--gold);
+  border: none; padding: 10px 22px; border-radius: 24px;
+  text-decoration: none;
+  display: inline-flex; align-items: center;
+  transition: background .25s, transform .2s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.hamburger {
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: white; border-radius: 2px; transition: .3s;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--green-deep);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.hero-bg-circles { position: absolute; inset: 0; pointer-events: none; }
+.hbc {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,.12);
+}
+.hbc1 { width: 700px; height: 700px; top: -200px; right: -150px; animation: spin 40s linear infinite; }
+.hbc2 { width: 500px; height: 500px; top: -100px; right: -50px;  animation: spin 28s linear infinite reverse; border-color: rgba(201,168,76,.08); }
+.hbc3 { width: 300px; height: 300px; top: 0;     right: 100px;   animation: spin 18s linear infinite; border-color: rgba(201,168,76,.18); }
+.hbc4 { width: 900px; height: 900px; bottom: -400px; left: -300px; animation: spin 60s linear infinite; border-color: rgba(255,255,255,.04); }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.hero-row {
+  padding: 120px 60px 80px;
+  flex: 1; position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: inline-block;
+  width: 28px; height: 1px; background: var(--gold);
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900; line-height: 1.02;
+  color: var(--white); margin-bottom: 24px;
+}
+.hero-h1 span { display: block; }
+.hero-h1 .line-italic { font-style: italic; color: var(--gold); }
+.hero-h1 .line-outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,.4);
+  color: transparent;
+}
+.hero-sub {
+  font-size: 1rem; font-weight: 300; line-height: 1.85;
+  color: rgba(255,255,255,.65); max-width: 440px; margin-bottom: 40px;
+}
+.btn-hero-primary {
+  font-size: .83rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dark); background: var(--gold);
+  border: none; padding: 15px 34px; border-radius: 32px;
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none;
+  transition: background .3s, transform .25s, box-shadow .3s;
+}
+.btn-hero-primary:hover {
+  background: var(--gold-light); transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(201,168,76,.4);
+}
+.btn-hero-secondary {
+  font-size: .83rem; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--white); background: transparent;
+  border: 1.5px solid rgba(255,255,255,.35);
+  padding: 15px 30px; border-radius: 32px;
+  text-decoration: none;
+  transition: border-color .3s, background .3s, transform .25s;
+}
+.btn-hero-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,.08);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 36px !important;
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.hero-stat-label {
+  font-size: .68rem; font-weight: 400;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); margin-top: 4px;
+}
+.hero-cup-wrap {
+  width: 300px; height: 300px; position: relative;
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+.hero-cup-bg {
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--green-mid), var(--green-deep));
+  border: 1px solid rgba(201,168,76,.2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-cup-bg::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 70% 30%, rgba(201,168,76,.08), transparent 60%);
+}
+.hero-cup-emoji { font-size: 6rem; filter: drop-shadow(0 10px 30px rgba(0,0,0,.4)); }
+.hero-float-tag {
+  position: absolute; background: var(--white); border-radius: 14px;
+  padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.22);
+  white-space: nowrap;
+}
+.ft1 { top: 10px;  right: -30px; animation: tagFloat 5s ease-in-out infinite; }
+.ft2 { bottom: 40px; left: -40px; animation: tagFloat 5s ease-in-out infinite 1.5s; }
+.ft3 { top: 50%; right: -50px; transform: translateY(-50%); animation: tagFloat 5s ease-in-out infinite .8s; }
+@keyframes tagFloat { 0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-8px) rotate(1deg);} }
+.ft3 { animation: tagFloat3 5s ease-in-out infinite .8s; }
+@keyframes tagFloat3 { 0%,100%{transform:translateY(-50%) rotate(-2deg);}50%{transform:translateY(calc(-50% - 8px)) rotate(1deg);} }
+.ft-icon { font-size: 1.2rem; }
+.ft-text { font-size: .74rem; font-weight: 600; color: var(--dark); }
+.ft-sub  { font-size: .62rem; color: #888; }
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--gold); padding: 14px 0;
+  overflow: hidden; position: relative; z-index: 3;
+}
+.ticker-inner {
+  display: flex; animation: ticker 28s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: .76rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dark); padding: 0 36px;
+}
+.ticker-sep { opacity: .4; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── FEATURES STRIP ── */
+.features-strip {
+  background: var(--green-deep);
+  padding: 60px 0;
+}
+.feature-card {
+  padding: 38px 30px;
+  border-right: 1px solid rgba(255,255,255,.07);
+  transition: background .3s;
+}
+.feature-card:last-child { border-right: none; }
+.feature-card:hover { background: rgba(255,255,255,.04); }
+.fc-icon {
+  width: 52px; height: 52px;
+  background: rgba(201,168,76,.15); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 18px;
+  transition: transform .3s, background .3s;
+}
+.feature-card:hover .fc-icon { transform: scale(1.1) rotate(5deg); background: rgba(201,168,76,.25); }
+.fc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--white); margin-bottom: 8px;
+}
+.fc-desc { font-size: .82rem; font-weight: 300; color: var(--text-muted-dark); line-height: 1.7; }
+
+/* ── MENU SECTION ── */
+#menu { background: var(--cream); padding: 96px 0; }
+.section-eyebrow {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--green-light); margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.section-eyebrow::before, .section-eyebrow::after {
+  content: ''; display: inline-block;
+  width: 32px; height: 1px; background: var(--green-light);
+}
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900; line-height: 1.1;
+  color: var(--green-deep); margin-bottom: 14px;
+}
+.section-h2 em { font-style: italic; color: var(--gold); }
+.section-sub {
+  font-size: .97rem; font-weight: 300;
+  color: #666; max-width: 480px; line-height: 1.85;
+}
+
+/* Bootstrap .nav override for menu tabs */
+#menuTabs { gap: 10px; margin-bottom: 0 !important; }
+.menu-tab-btn {
+  font-size: .76rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #666; background: transparent;
+  border: 1.5px solid #ddd !important;
+  padding: 10px 20px; border-radius: 28px;
+  cursor: pointer; transition: all .25s;
+  /* Override Bootstrap tab styles */
+  outline: none; box-shadow: none !important;
+}
+.menu-tab-btn.active {
+  color: var(--white) !important;
+  background: var(--green-deep) !important;
+  border-color: var(--green-deep) !important;
+}
+.menu-tab-btn:hover:not(.active) {
+  border-color: var(--green-mid) !important;
+  color: var(--green-mid);
+}
+
+/* Menu cards */
+.menu-card {
+  background: var(--white); border-radius: 20px;
+  overflow: hidden; border: none;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+}
+.menu-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(30,57,50,.15);
+}
+.menu-card-img {
+  height: 170px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 3.8rem; position: relative; overflow: hidden;
+}
+.menu-card-img span {
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.2));
+  animation: floatY 5s ease-in-out infinite;
+}
+.bg-green  { background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); }
+.bg-gold   { background: linear-gradient(135deg, #8B5E1A, #C9A84C); }
+.bg-brown  { background: linear-gradient(135deg, #3D1C08, #7A3B1E); }
+.bg-teal   { background: linear-gradient(135deg, #0D3D3A, #1A6B5A); }
+.bg-purple { background: linear-gradient(135deg, #2D1B4E, #5B3A8A); }
+.bg-slate  { background: linear-gradient(135deg, #1A2433, #2D4A6B); }
+.bg-rose   { background: linear-gradient(135deg, #4A1020, #8B2040); }
+
+.menu-card-body { padding: 22px; }
+.mc-tag {
+  font-size: .6rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--green-light);
+  background: rgba(45,90,78,.08);
+  padding: 4px 10px; border-radius: 20px;
+  display: inline-block; margin-bottom: 10px;
+}
+.mc-chef { color: #B87800; background: rgba(200,130,0,.09); }
+.mc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--dark); margin-bottom: 8px; line-height: 1.2;
+}
+.mc-desc {
+  font-size: .8rem; font-weight: 300;
+  color: #777; line-height: 1.7; margin-bottom: 14px;
+}
+.mc-footer {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.mc-type {
+  font-size: .66rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: #aaa;
+}
+.mc-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--green-deep); border: none;
+  color: white; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .25s, transform .3s;
+}
+.mc-btn:hover { background: var(--gold); transform: scale(1.15) rotate(90deg); }
+.meal-section-title {
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--green-deep); margin-bottom: 18px; margin-top: 12px;
+}
+.meal-section-title::after {
+  content: ''; flex: 1; height: 1px; background: #e0e0e0;
+}
+
+/* ── ABOUT ── */
+#about {
+  background: var(--green-deep);
+  min-height: 540px;
+}
+.about-visual {
+  position: relative; overflow: hidden; min-height: 480px;
+  background: linear-gradient(135deg, #152e28 0%, var(--green-mid) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-visual-inner { text-align: center; position: relative; z-index: 1; }
+.about-big-emoji {
+  font-size: 8rem;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.4));
+  animation: floatY 7s ease-in-out infinite;
+}
+.about-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,.15);
+}
+.ar1 { width: 380px; height: 380px; top:50%; left:50%; transform:translate(-50%,-50%); animation: spin 30s linear infinite; }
+.ar2 { width: 260px; height: 260px; top:50%; left:50%; transform:translate(-50%,-50%); animation: spin 20s linear infinite reverse; }
+.about-badge {
+  position: absolute; bottom: 36px; right: 36px;
+  background: var(--gold); border-radius: 18px;
+  padding: 14px 22px; text-align: center;
+}
+.ab-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--dark); line-height: 1;
+}
+.ab-label {
+  font-size: .62rem; font-weight: 600;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(26,26,26,.6); margin-top: 2px;
+}
+.about-text-wrap { padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; }
+.about-eyebrow {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.about-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.about-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 22px;
+}
+.about-h2 em { font-style: italic; color: var(--gold-light); }
+.about-p {
+  font-size: .93rem; font-weight: 300;
+  color: rgba(255,255,255,.62); line-height: 1.95;
+  margin-bottom: 14px;
+}
+.pill {
+  font-size: .74rem; font-weight: 500;
+  letter-spacing: .08em; color: var(--white);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 8px 16px; border-radius: 24px;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background .25s, border-color .25s;
+}
+.pill:hover { background: rgba(255,255,255,.08); border-color: var(--gold); }
+
+/* ── PARALLAX BANNER ── */
+.parallax-banner {
+  background: var(--gold); padding: 80px 0;
+  overflow: hidden; position: relative;
+}
+.parallax-banner::before {
+  content: 'CIBUS'; position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: 16rem; font-weight: 900;
+  color: rgba(0,0,0,.06); right: -20px; top: 50%;
+  transform: translateY(-50%); line-height: 1;
+  pointer-events: none; white-space: nowrap;
+}
+.pb-eyebrow {
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: rgba(26,26,26,.5); margin-bottom: 14px;
+}
+.pb-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 900; color: var(--dark);
+  line-height: 1.1; margin-bottom: 18px;
+}
+.pb-h2 em { font-style: italic; }
+.pb-p {
+  font-size: .95rem; font-weight: 400;
+  color: rgba(26,26,26,.65); line-height: 1.8; margin-bottom: 30px;
+}
+.btn-dark {
+  font-size: .82rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--white); background: var(--dark);
+  border: none; padding: 14px 30px; border-radius: 32px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: background .3s, transform .25s, box-shadow .3s;
+}
+.btn-dark:hover { background: var(--green-deep); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.2); }
+.pb-card {
+  background: rgba(26,26,26,.08); border-radius: 16px;
+  padding: 22px 18px; text-align: center;
+  transition: background .25s, transform .25s;
+}
+.pb-card:hover { background: rgba(26,26,26,.13); transform: translateY(-4px); }
+.pb-card-icon { font-size: 2rem; margin-bottom: 8px; }
+.pb-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem; font-weight: 700; color: var(--dark); margin-bottom: 4px;
+}
+.pb-card-sub { font-size: .73rem; color: rgba(26,26,26,.55); line-height: 1.5; }
+
+/* ── CONTACT ── */
+#contact { background: var(--cream); padding: 96px 0; }
+.contact-info-card {
+  background: var(--green-deep); border-radius: 24px;
+  padding: 44px 40px; position: relative; overflow: hidden;
+}
+.contact-info-card::before {
+  content: ''; position: absolute;
+  top: -80px; right: -80px; width: 240px; height: 240px;
+  border-radius: 50%; border: 1px solid rgba(201,168,76,.14);
+}
+.contact-info-card::after {
+  content: ''; position: absolute;
+  bottom: -60px; left: -60px; width: 180px; height: 180px;
+  border-radius: 50%; border: 1px solid rgba(201,168,76,.1);
+}
+.cic-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 900; color: var(--white);
+  margin-bottom: 8px; line-height: 1.2;
+}
+.cic-title em { font-style: italic; color: var(--gold-light); }
+.cic-sub { font-size: .86rem; color: rgba(255,255,255,.5); margin-bottom: 32px; line-height: 1.6; }
+.cic-items { display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1; }
+.cic-item { display: flex; gap: 16px; align-items: flex-start; }
+.cic-icon-wrap {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: rgba(201,168,76,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  transition: background .25s, transform .25s;
+}
+.cic-item:hover .cic-icon-wrap { background: rgba(201,168,76,.28); transform: scale(1.05); }
+.cic-label {
+  font-size: .62rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4px;
+}
+.cic-val { font-size: .9rem; font-weight: 400; color: rgba(255,255,255,.8); line-height: 1.6; }
+.cic-val a { color: var(--gold-light); text-decoration: none; transition: color .2s; }
+.cic-val a:hover { color: var(--white); }
+.open-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(76,175,120,.14);
+  border: 1px solid rgba(76,175,120,.28);
+  padding: 8px 16px; border-radius: 24px;
+  font-size: .73rem; font-weight: 500; color: #7DEBA6;
+}
+.open-dot {
+  width: 8px; height: 8px; background: #4caf78;
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;}50%{opacity:.3;} }
+
+/* Bootstrap form override */
+.contact-form-wrap {
+  background: var(--white); border-radius: 24px;
+  padding: 44px 40px;
+  box-shadow: 0 4px 40px rgba(0,0,0,.06);
+}
+.cf-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem; font-weight: 900; color: var(--green-deep); margin-bottom: 4px;
+}
+.cf-sub { font-size: .86rem; color: #999; margin-bottom: 28px; }
+.cf-label {
+  display: block; font-size: .68rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: #888; margin-bottom: 8px;
+}
+.cf-input {
+  display: block; width: 100%;
+  background: var(--cream); border: 1.5px solid #E8E2D8;
+  color: var(--dark); font-family: 'Outfit', sans-serif;
+  font-size: .9rem; font-weight: 400;
+  padding: 13px 16px; border-radius: 12px;
+  outline: none; transition: border-color .25s, box-shadow .25s;
+  resize: none; appearance: none;
+}
+.cf-input:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 3px rgba(45,90,78,.08);
+}
+.cf-submit {
+  background: var(--green-deep); color: var(--white); border: none;
+  font-family: 'Outfit', sans-serif; font-size: .85rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 16px; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: background .3s, transform .25s, box-shadow .3s;
+}
+.cf-submit:hover {
+  background: var(--green-mid); transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(30,57,50,.25);
+}
+
+/* ── FOOTER ── */
+footer { background: #0F221E; padding: 60px 0 28px; }
+.footer-top-row {
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 28px;
+}
+.footer-brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem; font-weight: 900; color: var(--white); margin-bottom: 12px;
+}
+.footer-brand-logo span { color: var(--gold); }
+.footer-brand-tagline {
+  font-size: .82rem; font-weight: 300;
+  color: rgba(255,255,255,.38); line-height: 1.8; max-width: 220px;
+  margin-bottom: 20px;
+}
+.fs-btn {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.5); font-size: .82rem; font-weight: 600;
+  text-decoration: none; transition: all .25s;
+}
+.fs-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); transform: translateY(-2px); }
+.footer-col-title {
+  font-size: .67rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.35); margin-bottom: 16px;
+}
+.footer-ul li { margin-bottom: 10px; }
+.footer-ul a {
+  font-size: .83rem; font-weight: 300;
+  color: rgba(255,255,255,.52); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  transition: color .25s, gap .25s;
+}
+.footer-ul a::before {
+  content: ''; width: 0; height: 1px;
+  background: var(--gold); transition: width .25s;
+}
+.footer-ul a:hover { color: var(--gold-light); gap: 10px; }
+.footer-ul a:hover::before { width: 10px; }
+.footer-hours-item {
+  display: flex; justify-content: space-between;
+  font-size: .81rem; color: rgba(255,255,255,.5);
+  margin-bottom: 8px; gap: 16px;
+}
+.footer-hours-item span { color: rgba(255,255,255,.3); }
+.footer-phone { font-size: .82rem; color: rgba(255,255,255,.5); }
+.footer-phone a { color: var(--gold); text-decoration: none; transition: color .25s; }
+.footer-phone a:hover { color: var(--gold-light); }
+.footer-addr { font-size: .78rem; font-weight: 300; color: rgba(255,255,255,.35); line-height: 1.7; }
+.footer-copy { font-size: .71rem; color: rgba(255,255,255,.22); }
+.footer-copy span { color: var(--gold); }
+.footer-love { font-size: .71rem; color: rgba(255,255,255,.22); display: flex; align-items: center; gap: 4px; }
+.footer-love span { color: #e25555; }
+
+/* ── SCROLL REVEAL ANIMATIONS ── */
+.reveal        { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
+.reveal-left   { opacity: 0; transform: translateX(-32px); transition: opacity .8s ease, transform .8s ease; }
+.reveal-right  { opacity: 0; transform: translateX(32px);  transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991px) {
+  .hero-row { padding: 100px 24px 60px; text-align: center; }
+  .hero-sub  { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats .col-4 { text-align: center; }
+  .features-strip .feature-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .features-strip .feature-card:last-child { border-bottom: none; }
+  .about-text-wrap { padding: 48px 28px; }
+  .about-visual { min-height: 320px; }
+  .parallax-banner::before { display: none; }
+  .contact-info-card, .contact-form-wrap { padding: 34px 26px; }
+  footer { padding: 48px 0 24px; }
+}
+@media (max-width: 576px) {
+  .hero-h1 { font-size: 2.6rem; }
+  #menu { padding: 64px 0; }
+  #contact { padding: 64px 0; }
+  .section-h2 { font-size: 2rem; }
+  .footer-bottom { gap: 12px; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       MOBILE FULL-SCREEN MENU
+  ══════════════════════════════════ -->
+  <div id="mobileMenu">
+    <button id="mmClose">✕</button>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+917821948007" class="mm-phone">📞 +91 78219 48007</a>
+  </div>
+
+  <!-- ══════════════════════════════════
+       NAVBAR  (Bootstrap .navbar)
+  ══════════════════════════════════ -->
+  <nav class="navbar fixed-top" id="mainNav">
+    <div class="container-fluid px-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <div class="nav-logo-icon">☕</div>
+        <div class="nav-logo-text">
+          Fort Cafe Cibus
+          <span>Urun Ishwarpur</span>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links-desktop d-none d-lg-flex list-unstyled mb-0 gap-1">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- CTA + hamburger -->
+      <div class="d-flex align-items-center gap-3">
+        <a class="nav-cta d-none d-lg-inline-flex" href="tel:+917821948007">📞 Call Us</a>
+        <button class="hamburger d-lg-none" id="hamburgerBtn">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg-circles">
+      <div class="hbc hbc1"></div>
+      <div class="hbc hbc2"></div>
+      <div class="hbc hbc3"></div>
+      <div class="hbc hbc4"></div>
+    </div>
+
+    <!-- Bootstrap .container for layout -->
+    <div class="container-fluid h-100">
+      <div class="row h-100 align-items-center hero-row">
+
+        <!-- Left text -->
+        <div class="col-lg-6 hero-left">
+          <div class="hero-eyebrow">Urun Ishwarpur · Near RIT College</div>
+          <h1 class="hero-h1">
+            <span>More Than</span>
+            <span class="line-italic">Just Coffee</span>
+            <span class="line-outline">An Experience</span>
+          </h1>
+          <p class="hero-sub">
+            Fort Cafe Cibus is where specialty brews, Chef Amisha's legendary
+            creations, and warm vibes come together — open every day, just for you.
+          </p>
+          <!-- Bootstrap .d-flex for buttons -->
+          <div class="d-flex flex-wrap gap-3 hero-actions">
+            <a class="btn-hero-primary" href="#menu">
+              Explore Menu
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn-hero-secondary" href="#contact">Find Us</a>
+          </div>
+
+          <!-- Bootstrap .row for stats -->
+          <div class="row hero-stats g-0 mt-5 pt-4">
+            <div class="col-4">
+              <div class="hero-stat-num">7</div>
+              <div class="hero-stat-label">Menu Categories</div>
+            </div>
+            <div class="col-4">
+              <div class="hero-stat-num">11:30</div>
+              <div class="hero-stat-label">Opens Daily</div>
+            </div>
+            <div class="col-4">
+              <div class="hero-stat-num">100%</div>
+              <div class="hero-stat-label">Made Fresh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right cup -->
+        <div class="col-lg-6 d-none d-lg-flex justify-content-center hero-right">
+          <div class="hero-cup-wrap">
+            <div class="hero-cup-bg">
+              <div class="hero-cup-emoji">☕</div>
+            </div>
+            <div class="hero-float-tag ft1">
+              <div class="ft-icon">⭐</div>
+              <div><div class="ft-text">Chef Special</div><div class="ft-sub">by Amisha</div></div>
+            </div>
+            <div class="hero-float-tag ft2">
+              <div class="ft-icon">🌿</div>
+              <div><div class="ft-text">Fresh Daily</div><div class="ft-sub">every day</div></div>
+            </div>
+            <div class="hero-float-tag ft3">
+              <div class="ft-icon">🕙</div>
+              <div><div class="ft-text">Open Till 10:30</div><div class="ft-sub">whole week</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       TICKER BANNER
+  ══════════════════════════════════ -->
+  <div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+      <span class="ticker-item">☕ Fort Cold Brew <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🧇 Chef Amisha Specials <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🌿 Single Origin Coffee <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🍝 Fort Westeros Meal <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">❄️ Robusta Ice Age <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">👑 Fort Royal Meal <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🍵 Hazelnut Java Turtle <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">📍 Near RIT College <span class="ticker-sep">✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">☕ Fort Cold Brew <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🧇 Chef Amisha Specials <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🌿 Single Origin Coffee <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🍝 Fort Westeros Meal <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">❄️ Robusta Ice Age <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">👑 Fort Royal Meal <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">🍵 Hazelnut Java Turtle <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">📍 Near RIT College <span class="ticker-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       FEATURES STRIP
+       Bootstrap .row .col-md-3
+  ══════════════════════════════════ -->
+  <div class="features-strip">
+    <div class="container-fluid px-0">
+      <div class="row g-0">
+        <div class="col-sm-6 col-lg-3 feature-card reveal">
+          <div class="fc-icon">☕</div>
+          <div class="fc-title">Specialty Coffee</div>
+          <div class="fc-desc">Single origin Arabica &amp; Robusta, brewed to perfection — hot or iced.</div>
+        </div>
+        <div class="col-sm-6 col-lg-3 feature-card reveal">
+          <div class="fc-icon">👩‍🍳</div>
+          <div class="fc-title">Chef Amisha</div>
+          <div class="fc-desc">Signature dishes crafted with love — burgers, pastas, hot chocolates &amp; more.</div>
+        </div>
+        <div class="col-sm-6 col-lg-3 feature-card reveal">
+          <div class="fc-icon">🍽️</div>
+          <div class="fc-title">Fort Meal Sets</div>
+          <div class="fc-desc">Royal, Tyrion, Highgarden, Westeros — legendary themed meal combos.</div>
+        </div>
+        <div class="col-sm-6 col-lg-3 feature-card reveal">
+          <div class="fc-icon">📍</div>
+          <div class="fc-title">Near RIT College</div>
+          <div class="fc-desc">Open every day 11:30 AM – 10:30 PM. Your go-to campus retreat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MENU SECTION
+       Bootstrap .nav-tabs + .tab-content
+  ══════════════════════════════════ -->
+  <section id="menu">
+    <div class="container">
+
+      <div class="section-header text-center reveal mb-5">
+        <div class="section-eyebrow">Our Menu</div>
+        <h2 class="section-h2">Crafted With <em>Intent</em></h2>
+        <p class="section-sub mx-auto">From single origin brews to Chef Amisha's legendary creations — explore every flavour Fort Cafe Cibus has to offer.</p>
+      </div>
+
+      <!-- Bootstrap Nav Tabs ← THIS IS BOOTSTRAP TABS -->
+      <ul class="nav menu-tabs justify-content-center flex-wrap mb-5" id="menuTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn active" data-bs-toggle="tab" data-bs-target="#tab-signature" role="tab">✦ Fort Signature</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-singleorigin" role="tab">🌱 Single Origin</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-hot" role="tab">🔥 Hot Coffee</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-cold" role="tab">❄️ Cold Coffee</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-euphoria" role="tab">👩‍🍳 Euphoria</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-meals" role="tab">🍽️ Fort Meals</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="menu-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-food" role="tab">🥗 Fort Food</button>
+        </li>
+      </ul>
+
+      <!-- Bootstrap Tab Content ← THIS IS BOOTSTRAP TAB CONTENT -->
+      <div class="tab-content" id="menuTabContent">
+
+        <!-- SIGNATURE -->
+        <div class="tab-pane fade show active" id="tab-signature" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="menu-card h-100">
+                <div class="menu-card-img bg-green"><span>🧊</span></div>
+                <div class="menu-card-body">
+                  <span class="mc-tag">Signature Cold</span>
+                  <h5 class="mc-name">Fort Montee'</h5>
+                  <p class="mc-desc">Our signature cold beverage — a masterful blend that defines the Fort Cafe Cibus identity in every sip.</p>
+                  <div class="mc-footer"><span class="mc-type">Cold Beverage</span><button class="mc-btn">+</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="menu-card h-100">
+                <div class="menu-card-img bg-brown"><span>☕</span></div>
+                <div class="menu-card-body">
+                  <span class="mc-tag">Hot &amp; Cold</span>
+                  <h5 class="mc-name">Fort Delicia</h5>
+                  <p class="mc-desc">Available hot or cold — a versatile signature creation built to delight any palate, any hour of the day.</p>
+                  <div class="mc-footer"><span class="mc-type">Hot &amp; Cold</span><button class="mc-btn">+</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SINGLE ORIGIN -->
+        <div class="tab-pane fade" id="tab-singleorigin" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>⚡</span></div><div class="menu-card-body"><span class="mc-tag">Hot · Arabica</span><h5 class="mc-name">Arabica Koppa Voltage</h5><p class="mc-desc">A high-voltage hot Arabica brew — bold, bright, and bursting with electric character.</p><div class="mc-footer"><span class="mc-type">Hot</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-slate"><span>🧊</span></div><div class="menu-card-body"><span class="mc-tag">Cold · Arabica</span><h5 class="mc-name">Arabica Ice Voltage</h5><p class="mc-desc">The same electric Arabica energy, poured over ice for a cool and refreshing jolt.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🌰</span></div><div class="menu-card-body"><span class="mc-tag">Hot · Hazelnut</span><h5 class="mc-name">Hazelnut Java Turtle</h5><p class="mc-desc">Warm, nutty hazelnut notes weave through a rich Java base — slow, steady, delicious.</p><div class="mc-footer"><span class="mc-type">Hot</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>🐢</span></div><div class="menu-card-body"><span class="mc-tag">Cold · Hazelnut</span><h5 class="mc-name">Hazelnut Ice Turtle</h5><p class="mc-desc">The beloved Hazelnut Java Turtle served iced — sweet, creamy, and endlessly refreshing.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-purple"><span>🍦</span></div><div class="menu-card-body"><span class="mc-tag">Dessert Special</span><h5 class="mc-name">House of Coffee Ice Cream</h5><p class="mc-desc">Coffee meets dessert — a unique frozen creation that gloriously blurs the line between cup and scoop.</p><div class="mc-footer"><span class="mc-type">Dessert</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- HOT COFFEE -->
+        <div class="tab-pane fade" id="tab-hot" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>☕</span></div><div class="menu-card-body"><span class="mc-tag">Classic</span><h5 class="mc-name">Degree Coffee</h5><p class="mc-desc">A classic South Indian style degree coffee — perfectly balanced and deeply comforting.</p><div class="mc-footer"><span class="mc-type">Hot</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-slate"><span>⬛</span></div><div class="menu-card-body"><span class="mc-tag">Bold</span><h5 class="mc-name">Dark Black Coffee</h5><p class="mc-desc">Pure, unapologetic, and intense. For those who need nothing standing between them and the coffee.</p><div class="mc-footer"><span class="mc-type">Hot · Strong</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🍀</span></div><div class="menu-card-body"><span class="mc-tag">Signature</span><h5 class="mc-name">Irish Crema</h5><p class="mc-desc">Velvety hot coffee with a rich crema finish — smooth, indulgent, and deeply aromatic.</p><div class="mc-footer"><span class="mc-type">Hot</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- COLD COFFEE -->
+        <div class="tab-pane fade" id="tab-cold" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🧊</span></div><div class="menu-card-body"><span class="mc-tag">Best Seller</span><h5 class="mc-name">Fort Cold Brew</h5><p class="mc-desc">Slow-steeped for hours. Smooth, rich, and low-acid. Our flagship cold brew.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🍀</span></div><div class="menu-card-body"><span class="mc-tag">Refreshing</span><h5 class="mc-name">Irish Ice Coffee</h5><p class="mc-desc">A refreshing iced twist on the Irish classic — bold flavour, chilled to perfection.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-slate"><span>❄️</span></div><div class="menu-card-body"><span class="mc-tag">Strong</span><h5 class="mc-name">Robusta Ice Age</h5><p class="mc-desc">Robusta's earthy intensity meets a glacial chill. Powerful and unforgettable.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-purple"><span>✨</span></div><div class="menu-card-body"><span class="mc-tag">Popular</span><h5 class="mc-name">Arabica Ice Magic</h5><p class="mc-desc">Light, bright Arabica transformed into something magical over ice.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>💉</span></div><div class="menu-card-body"><span class="mc-tag">Intense</span><h5 class="mc-name">Coffee Shots</h5><p class="mc-desc">Concentrated, intense, and quick. Perfect for those who know exactly what they want.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="menu-card h-100"><div class="menu-card-img bg-rose"><span>🍹</span></div><div class="menu-card-body"><span class="mc-tag">Creative</span><h5 class="mc-name">Coffee Cocktails</h5><p class="mc-desc">Creative blends pushing coffee into exciting new territory. Worth every sip.</p><div class="mc-footer"><span class="mc-type">Cold</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- EUPHORIA -->
+        <div class="tab-pane fade" id="tab-euphoria" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>🍔</span></div><div class="menu-card-body"><span class="mc-tag mc-chef">👩‍🍳 Chef Amisha</span><h5 class="mc-name">Burger</h5><p class="mc-desc">Chef Amisha's signature burger — crafted with her unique touch and served with pride.</p><div class="mc-footer"><span class="mc-type">Fort Euphoria</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🍝</span></div><div class="menu-card-body"><span class="mc-tag mc-chef">👩‍🍳 Chef Amisha</span><h5 class="mc-name">Mini Pasta</h5><p class="mc-desc">A delightful small-portion pasta — big on flavour, light on appetite, made fresh every day.</p><div class="mc-footer"><span class="mc-type">Fort Euphoria</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🍫</span></div><div class="menu-card-body"><span class="mc-tag mc-chef">👩‍🍳 Chef Amisha</span><h5 class="mc-name">Hot Chocolate</h5><p class="mc-desc">Rich, warm, and deeply comforting. Chef Amisha's personal take on the beloved classic.</p><div class="mc-footer"><span class="mc-type">Fort Euphoria</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-purple"><span>🥤</span></div><div class="menu-card-body"><span class="mc-tag mc-chef">👩‍🍳 Chef Amisha</span><h5 class="mc-name">Milk Shake</h5><p class="mc-desc">Thick, creamy, and indulgent. Shaken to perfection — your sweet escape.</p><div class="mc-footer"><span class="mc-type">Fort Euphoria</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- MEALS -->
+        <div class="tab-pane fade" id="tab-meals" role="tabpanel">
+          <div class="meal-section-title">🌅 Fort Brunch</div>
+          <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>🍔</span></div><div class="menu-card-body"><span class="mc-tag">Brunch</span><h5 class="mc-name">Fusion Burger</h5><p class="mc-desc">An East-meets-West burger experience unlike any other.</p><div class="mc-footer"><span class="mc-type">Fort Brunch</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-rose"><span>🍟</span></div><div class="menu-card-body"><span class="mc-tag">Spicy</span><h5 class="mc-name">Fort Crazy / Masala Fries</h5><p class="mc-desc">Crispy fries loaded with bold Indian masala spices and house toppings.</p><div class="mc-footer"><span class="mc-type">Fort Brunch</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🥦</span></div><div class="menu-card-body"><span class="mc-tag">Veg</span><h5 class="mc-name">Veg Nuggets</h5><p class="mc-desc">Golden, crispy vegetarian nuggets — perfectly seasoned and irresistible.</p><div class="mc-footer"><span class="mc-type">Fort Brunch</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🥔</span></div><div class="menu-card-body"><span class="mc-tag">Classic</span><h5 class="mc-name">Potato Wedges</h5><p class="mc-desc">Thick-cut, seasoned, and roasted to a beautiful golden perfection.</p><div class="mc-footer"><span class="mc-type">Fort Brunch</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+
+          <div class="meal-section-title">👑 Fort Royal Meal</div>
+          <div class="row g-4 mb-5">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>👑</span></div><div class="menu-card-body"><span class="mc-tag">Combo</span><h5 class="mc-name">Fusion Burger + Masala Fries</h5><p class="mc-desc">Bigger, bolder, and more indulgent. The Royal experience in full.</p><div class="mc-footer"><span class="mc-type">Fort Royal</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🧊</span></div><div class="menu-card-body"><span class="mc-tag">Cold</span><h5 class="mc-name">Arabica / Robusta Ice Coffee</h5><p class="mc-desc">Your choice of Arabica or Robusta iced coffee — bold and refreshing.</p><div class="mc-footer"><span class="mc-type">Fort Royal</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>☕</span></div><div class="menu-card-body"><span class="mc-tag">Hot</span><h5 class="mc-name">Flat White Hot Coffee</h5><p class="mc-desc">Silky espresso and microfoam to round off a truly regal meal.</p><div class="mc-footer"><span class="mc-type">Fort Royal</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+
+          <div class="meal-section-title">🏰 Fort Tyrion Meal</div>
+          <div class="row g-4 mb-5">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🍞</span></div><div class="menu-card-body"><span class="mc-tag">Starter</span><h5 class="mc-name">Italian Garlic Toast</h5><p class="mc-desc">Crisp garlic bread with Italian herb butter — simple and satisfying.</p><div class="mc-footer"><span class="mc-type">Fort Tyrion</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🥦</span></div><div class="menu-card-body"><span class="mc-tag">Veg</span><h5 class="mc-name">Veg Nuggets</h5><p class="mc-desc">Golden, perfectly seasoned vegetarian nuggets, crispy on every bite.</p><div class="mc-footer"><span class="mc-type">Fort Tyrion</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🍀</span></div><div class="menu-card-body"><span class="mc-tag">Coffee</span><h5 class="mc-name">Irish Crema</h5><p class="mc-desc">Velvety hot coffee — the perfect Tyrion companion, smooth and aromatic.</p><div class="mc-footer"><span class="mc-type">Fort Tyrion</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+
+          <div class="meal-section-title">🌸 Fort Highgarden Meal</div>
+          <div class="row g-4 mb-5">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>🧀</span></div><div class="menu-card-body"><span class="mc-tag">Cheesy</span><h5 class="mc-name">Cheese Fateer</h5><p class="mc-desc">A layered pastry filled with rich melted cheese — decadent and deeply satisfying.</p><div class="mc-footer"><span class="mc-type">Fort Highgarden</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🥔</span></div><div class="menu-card-body"><span class="mc-tag">Classic</span><h5 class="mc-name">Potato Wedges</h5><p class="mc-desc">Seasoned wedges bringing warmth, crunch, and comfort to your Highgarden spread.</p><div class="mc-footer"><span class="mc-type">Fort Highgarden</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>☕</span></div><div class="menu-card-body"><span class="mc-tag">Hot / Cold</span><h5 class="mc-name">Robusta Flat White / Ice</h5><p class="mc-desc">Bold Robusta in a flat white — served hot or iced, your choice.</p><div class="mc-footer"><span class="mc-type">Fort Highgarden</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+
+          <div class="meal-section-title">⚔️ Fort Westeros Meal</div>
+          <div class="row g-4 mb-5">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🍝</span></div><div class="menu-card-body"><span class="mc-tag">Pasta</span><h5 class="mc-name">Penne / Macaroni Pasta</h5><p class="mc-desc">Choose your pasta — penne or macaroni, richly sauced and served with flair.</p><div class="mc-footer"><span class="mc-type">Fort Westeros</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🍞</span></div><div class="menu-card-body"><span class="mc-tag">Toast</span><h5 class="mc-name">Italian Toast</h5><p class="mc-desc">Herbed Italian bread, toasted to golden aromatic perfection.</p><div class="mc-footer"><span class="mc-type">Fort Westeros</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>☕</span></div><div class="menu-card-body"><span class="mc-tag">Coffee</span><h5 class="mc-name">Degree Coffee</h5><p class="mc-desc">A comforting South Indian classic to complete the Westeros feast.</p><div class="mc-footer"><span class="mc-type">Fort Westeros</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+
+          <div class="meal-section-title">🌟 Di Fort Flatter &amp; Fort Forest</div>
+          <div class="row g-4">
+            <div class="col-md-6"><div class="menu-card h-100"><div class="menu-card-img bg-gold"><span>🧀</span></div><div class="menu-card-body"><span class="mc-tag">Parmesan Magic</span><h5 class="mc-name">Flatter</h5><p class="mc-desc">The magic of parmesan cheese — a dish that charms and delights with every bite.</p><div class="mc-footer"><span class="mc-type">Di Fort Flatter</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-6"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🌲</span></div><div class="menu-card-body"><span class="mc-tag">Fresh Bucket</span><h5 class="mc-name">Fort Forest</h5><p class="mc-desc">A bucket of freshness — vibrant, wholesome, and alive with bold flavour.</p><div class="mc-footer"><span class="mc-type">Fort Forest</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+        <!-- FORT FOOD -->
+        <div class="tab-pane fade" id="tab-food" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-teal"><span>🥗</span></div><div class="menu-card-body"><span class="mc-tag">Fresh</span><h5 class="mc-name">Greek Salad</h5><p class="mc-desc">Crisp vegetables, olives, and crumbled feta — a Mediterranean classic done right.</p><div class="mc-footer"><span class="mc-type">Fort Food</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-green"><span>🍝</span></div><div class="menu-card-body"><span class="mc-tag">Comfort</span><h5 class="mc-name">Penne / Macaroni Pasta</h5><p class="mc-desc">Classic pasta, sauced generously and served warm with a lot of love.</p><div class="mc-footer"><span class="mc-type">Fort Food</span><button class="mc-btn">+</button></div></div></div></div>
+            <div class="col-md-4"><div class="menu-card h-100"><div class="menu-card-img bg-brown"><span>🍞</span></div><div class="menu-card-body"><span class="mc-tag">Starter</span><h5 class="mc-name">Italian Garlic Toast</h5><p class="mc-desc">Crispy artisan bread loaded with garlic butter and Italian herbs. Simple perfection.</p><div class="mc-footer"><span class="mc-type">Fort Food</span><button class="mc-btn">+</button></div></div></div></div>
+          </div>
+        </div>
+
+      </div><!-- end tab-content -->
+    </div><!-- end container -->
+  </section>
+
+  <!-- ══════════════════════════════════
+       ABOUT  (Bootstrap .row layout)
+  ══════════════════════════════════ -->
+  <section id="about">
+    <div class="row g-0 h-100">
+      <div class="col-lg-6 about-visual reveal-left">
+        <div class="about-ring ar1"></div>
+        <div class="about-ring ar2"></div>
+        <div class="about-visual-inner">
+          <div class="about-big-emoji">☕</div>
+        </div>
+        <div class="about-badge">
+          <div class="ab-num">7</div>
+          <div class="ab-label">Menu Sections</div>
+        </div>
+      </div>
+      <div class="col-lg-6 about-text-wrap reveal-right">
+        <div class="about-eyebrow">Our Story</div>
+        <h2 class="about-h2">Born From <em>Passion</em><br/>Brewed With Care</h2>
+        <p class="about-p">Nestled in Urun Ishwarpur near RIT College, Fort Cafe Cibus was founded on a simple, powerful belief — that a great cup of coffee can transform an ordinary day into something extraordinary.</p>
+        <p class="about-p">Every item carries a name, a story, and a soul. From the bold Fort Cold Brew to Chef Amisha's legendary specials — we don't just serve food, we create experiences.</p>
+        <div class="about-pills d-flex flex-wrap gap-2 mt-4">
+          <div class="pill">☕ Specialty Coffee</div>
+          <div class="pill">👩‍🍳 Chef Specials</div>
+          <div class="pill">🍽️ Signature Meals</div>
+          <div class="pill">📍 Near RIT College</div>
+          <div class="pill">🕐 Open Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       BANNER
+  ══════════════════════════════════ -->
+  <div class="parallax-banner">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="pb-eyebrow">Visit Us Today</div>
+          <h2 class="pb-h2">Your <em>Favourite</em><br/>Café Awaits</h2>
+          <p class="pb-p">Located near RIT College in Urun Ishwarpur, open every single day from 11:30 AM to 10:30 PM. Come alone, come with friends — we're always ready.</p>
+          <a class="btn-dark" href="tel:+917821948007">📞 Call +91 78219 48007</a>
+        </div>
+        <!-- Bootstrap .row grid for info cards -->
+        <div class="col-lg-6 reveal-right">
+          <div class="row g-3">
+            <div class="col-6"><div class="pb-card"><div class="pb-card-icon">🕙</div><div class="pb-card-title">Open Daily</div><div class="pb-card-sub">11:30 AM – 10:30 PM every day of the week</div></div></div>
+            <div class="col-6"><div class="pb-card"><div class="pb-card-icon">📍</div><div class="pb-card-title">Easy to Find</div><div class="pb-card-sub">Urun Ishwarpur, Near RIT College, Maharashtra</div></div></div>
+            <div class="col-6"><div class="pb-card"><div class="pb-card-icon">☕</div><div class="pb-card-title">Fresh Always</div><div class="pb-card-sub">Every drink, every dish — made fresh to order</div></div></div>
+            <div class="col-6"><div class="pb-card"><div class="pb-card-icon">💚</div><div class="pb-card-title">Made With Love</div><div class="pb-card-sub">Chef Amisha pours heart into every creation</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       CONTACT  (Bootstrap .row .form)
+  ══════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header text-center reveal mb-5">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-h2">Come Say <em>Hello</em></h2>
+        <p class="section-sub mx-auto">We'd love to hear from you — table reservation, feedback, or just a friendly hello.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5 reveal-left">
+          <div class="contact-info-card h-100">
+            <div class="cic-title">Find Fort Cafe <em>Cibus</em></div>
+            <div class="cic-sub">Your modern café retreat — always open, always welcoming.</div>
+            <div class="cic-items">
+              <div class="cic-item"><div class="cic-icon-wrap">📍</div><div><div class="cic-label">Location</div><div class="cic-val">Urun Ishwarpur,<br/>Near RIT College, Maharashtra</div></div></div>
+              <div class="cic-item"><div class="cic-icon-wrap">🕐</div><div><div class="cic-label">Opening Hours</div><div class="cic-val">Every Day<br/>11:30 AM – 10:30 PM</div></div></div>
+              <div class="cic-item"><div class="cic-icon-wrap">📞</div><div><div class="cic-label">Phone</div><div class="cic-val"><a href="tel:+917821948007">+91 78219 48007</a></div></div></div>
+            </div>
+            <div class="open-badge mt-4"><div class="open-dot"></div>Open Every Day — 11:30 AM to 10:30 PM</div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal-right">
+          <div class="contact-form-wrap">
+            <div class="cf-title">Send a Message</div>
+            <div class="cf-sub">Table booking, feedback, or just say hello!</div>
+            <!-- Bootstrap .row for form layout -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="cf-label">Your Name</label>
+                <input type="text" class="cf-input" placeholder="Rahul Sharma"/>
+              </div>
+              <div class="col-md-6">
+                <label class="cf-label">Phone</label>
+                <input type="tel" class="cf-input" placeholder="+91 XXXXX XXXXX"/>
+              </div>
+              <div class="col-12">
+                <label class="cf-label">Email</label>
+                <input type="email" class="cf-input" placeholder="your@email.com"/>
+              </div>
+              <div class="col-12">
+                <label class="cf-label">What brings you?</label>
+                <select class="cf-input">
+                  <option value="">Select an option...</option>
+                  <option>Table Reservation</option>
+                  <option>Feedback</option>
+                  <option>General Enquiry</option>
+                  <option>Just saying hello!</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="cf-label">Message</label>
+                <textarea class="cf-input" rows="3" placeholder="Your message here..."></textarea>
+              </div>
+              <div class="col-12">
+                <button class="cf-submit w-100" id="sendBtn">
+                  <span>Send Message</span>
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FOOTER  (Bootstrap .row grid)
+  ══════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="row g-4 pb-4 footer-top-row">
+        <div class="col-lg-4">
+          <div class="footer-brand-logo">Fort Cafe <span>Cibus</span></div>
+          <div class="footer-brand-tagline">Where every sip tells a story. Urun Ishwarpur's modern café retreat — open every day.</div>
+          <div class="footer-socials d-flex gap-2 mt-3">
+            <a class="fs-btn" href="#">ig</a>
+            <a class="fs-btn" href="#">fb</a>
+            <a class="fs-btn" href="#">wa</a>
+          </div>
+        </div>
+        <div class="col-sm-4 col-lg-2">
+          <div class="footer-col-title">Navigate</div>
+          <ul class="list-unstyled footer-ul">
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-4 col-lg-3">
+          <div class="footer-col-title">Menu</div>
+          <ul class="list-unstyled footer-ul">
+            <li><a href="#menu">Fort Signature</a></li>
+            <li><a href="#menu">Single Origin</a></li>
+            <li><a href="#menu">Cold Coffee</a></li>
+            <li><a href="#menu">Fort Meals</a></li>
+            <li><a href="#menu">Chef Amisha Specials</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-4 col-lg-3">
+          <div class="footer-col-title">Hours &amp; Contact</div>
+          <div class="footer-hours-item">Mon – Sun <span>11:30 – 22:30</span></div>
+          <div class="footer-phone mt-3">
+            📞 <a href="tel:+917821948007">+91 78219 48007</a>
+          </div>
+          <div class="footer-addr mt-2">Urun Ishwarpur,<br/>Near RIT College, Maharashtra</div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center pt-3">
+        <div class="footer-copy">© 2024 <span>Fort Cafe Cibus</span>. All rights reserved.</div>
+        <div class="footer-love">Crafted with <span>♥</span> in Urun Ishwarpur</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       JQUERY 3.7  ← THIS IS JQUERY
+       Provides: $(), .on(), .addClass(), .animate(),
+       .fadeIn(), .each(), .ajax() etc.
+  ════════════════════════════════════════════ -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- ════════════════════════════════════════════
+       BOOTSTRAP JS 5.3  ← THIS IS BOOTSTRAP JS
+       Provides: Tab switching, dropdowns,
+       modals, tooltips, collapse etc.
+  ════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS inlined -->
+  <script>
+/* ════════════════════════════════════════════════════
+   script.js  —  Fort Cafe Cibus
+   Uses: jQuery 3.7  +  Bootstrap 5.3 JS API
+   jQuery provides: $(), .on(), .addClass(), .css(),
+     .animate(), .each(), .fadeIn() etc.
+   Bootstrap JS provides: Tab API, tooltip, collapse etc.
+════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════
+   Wait for DOM ready — jQuery style
+   $() is the jQuery function
+══════════════════════════════════ */
+$(document).ready(function () {
+
+  /* ─────────────────────────────────────
+     1. CUSTOM CURSOR  (jQuery .on())
+  ───────────────────────────────────── */
+  var curX = 0, curY = 0, ringX = 0, ringY = 0;
+
+  // jQuery .on() to listen for mouse move
+  $(document).on('mousemove', function (e) {
+    curX = e.clientX;
+    curY = e.clientY;
+    // jQuery .css() to set position
+    $('#cursor').css({ left: curX, top: curY });
+  });
+
+  // Smooth ring lag using rAF
+  function animateRing() {
+    ringX += (curX - ringX) * 0.12;
+    ringY += (curY - ringY) * 0.12;
+    $('#cursor-ring').css({ left: ringX, top: ringY });
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Grow cursor on interactive elements — jQuery .on() hover
+  $('a, button, .menu-card, .feature-card, .pb-card, .pill').on({
+    mouseenter: function () {
+      // jQuery .addClass()
+      $('#cursor').addClass('grow');
+      $('#cursor-ring').addClass('grow');
+    },
+    mouseleave: function () {
+      // jQuery .removeClass()
+      $('#cursor').removeClass('grow');
+      $('#cursor-ring').removeClass('grow');
+    }
+  });
+
+
+  /* ─────────────────────────────────────
+     2. NAVBAR SCROLL  (jQuery .on() scroll)
+  ───────────────────────────────────── */
+  // jQuery $(window).on('scroll') to detect page scroll
+  $(window).on('scroll', function () {
+    // jQuery .scrollTop() returns scroll position
+    if ($(this).scrollTop() > 60) {
+      // jQuery .addClass() to add scrolled class
+      $('#mainNav').addClass('scrolled');
+    } else {
+      // jQuery .removeClass()
+      $('#mainNav').removeClass('scrolled');
+    }
+  });
+
+
+  /* ─────────────────────────────────────
+     3. MOBILE MENU  (jQuery .on() click)
+  ───────────────────────────────────── */
+  // jQuery .on('click') for hamburger button
+  $('#hamburgerBtn').on('click', function () {
+    $('#mobileMenu').addClass('open');
+    // jQuery .css() to lock body scroll
+    $('body').css('overflow', 'hidden');
+  });
+
+  // jQuery .on('click') for close button
+  $('#mmClose').on('click', function () {
+    $('#mobileMenu').removeClass('open');
+    $('body').css('overflow', '');
+  });
+
+  // Close mobile menu when a link is clicked
+  // jQuery .find() + .on()
+  $('#mobileMenu').find('a').on('click', function () {
+    $('#mobileMenu').removeClass('open');
+    $('body').css('overflow', '');
+  });
+
+
+  /* ─────────────────────────────────────
+     4. SCROLL REVEAL  (Vanilla IntersectionObserver
+        but triggered with jQuery .addClass())
+  ───────────────────────────────────── */
+  var revealObs = new IntersectionObserver(function (entries) {
+    // jQuery .each() to iterate
+    $(entries).each(function (i, entry) {
+      if (entry.isIntersecting) {
+        // Stagger delay using index
+        var el = entry.target;
+        setTimeout(function () {
+          // jQuery $(el).addClass()
+          $(el).addClass('visible');
+        }, i * 100);
+        revealObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  // jQuery .each() to observe all reveal elements
+  $('.reveal, .reveal-left, .reveal-right').each(function () {
+    revealObs.observe(this);
+  });
+
+
+  /* ─────────────────────────────────────
+     5. MENU CARD + BUTTON INTERACTION
+        (jQuery .on() click)
+  ───────────────────────────────────── */
+  // jQuery event delegation for all .mc-btn clicks
+  $(document).on('click', '.mc-btn', function () {
+    var $btn = $(this);
+    var original = $btn.text();
+
+    // jQuery .text() and .css()
+    $btn.text('✓').css('background', '#2A6844');
+
+    // jQuery .delay is not for this, use setTimeout
+    setTimeout(function () {
+      $btn.text(original).css('background', '');
+    }, 1500);
+  });
+
+
+  /* ─────────────────────────────────────
+     6. CONTACT FORM SUBMIT
+        (jQuery .on() click)
+  ───────────────────────────────────── */
+  $('#sendBtn').on('click', function () {
+    var $btn = $(this);
+
+    // jQuery .html() to change button content
+    $btn.html('<span>✓ Message Sent!</span>').css('background', '#2A6844');
+
+    setTimeout(function () {
+      $btn
+        .html('<span>Send Message</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        .css('background', '');
+    }, 3500);
+  });
+
+
+  /* ─────────────────────────────────────
+     7. BOOTSTRAP TAB EVENTS
+        Bootstrap 5 JS Tab API
+        Triggered via data-bs-toggle="tab"
+        on the HTML — we listen to events here
+  ───────────────────────────────────── */
+  // Bootstrap fires 'shown.bs.tab' when a tab is switched
+  // We use jQuery .on() to listen to this Bootstrap event
+  $('[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+    // Re-trigger reveal animations for newly visible cards
+    var targetId = $(e.target).attr('data-bs-target');
+
+    // jQuery .find() + .each()
+    $(targetId).find('.reveal, .reveal-left, .reveal-right').each(function () {
+      var el = this;
+      // jQuery .removeClass() first, then re-observe
+      $(el).removeClass('visible');
+      setTimeout(function () {
+        revealObs.observe(el);
+      }, 30);
+    });
+
+    // Sync active state on tab buttons — Bootstrap handles this,
+    // but we add our own class for custom styling
+    // jQuery .removeClass() + .addClass()
+    $('.menu-tab-btn').removeClass('active');
+    $(e.target).addClass('active');
+  });
+
+
+  /* ─────────────────────────────────────
+     8. SMOOTH SCROLL for anchor links
+        jQuery .on('click') + .animate()
+  ───────────────────────────────────── */
+  $('a[href^="#"]').on('click', function (e) {
+    var target = $(this).attr('href');
+    if ($(target).length) {
+      e.preventDefault();
+      // jQuery .animate() for smooth scroll
+      $('html, body').animate({
+        scrollTop: $(target).offset().top - 70
+      }, 700, 'swing');
+    }
+  });
+
+
+  /* ─────────────────────────────────────
+     9. FEATURE CARD HOVER GLOW
+        jQuery .on() hover + .css()
+  ───────────────────────────────────── */
+  $('.feature-card').on({
+    mouseenter: function () {
+      // jQuery .find() + .css()
+      $(this).find('.fc-icon').css({
+        'transform': 'scale(1.1) rotate(5deg)',
+        'background': 'rgba(201,168,76,0.25)'
+      });
+    },
+    mouseleave: function () {
+      $(this).find('.fc-icon').css({
+        'transform': '',
+        'background': ''
+      });
+    }
+  });
+
+
+  /* ─────────────────────────────────────
+     10. PARALLAX BANNER CARDS hover
+         jQuery .on() + .animate()
+  ───────────────────────────────────── */
+  $('.pb-card').on({
+    mouseenter: function () {
+      // jQuery .stop() stops previous animation, .animate() runs new one
+      $(this).stop(true).animate({ 'margin-top': '-8px' }, 200);
+    },
+    mouseleave: function () {
+      $(this).stop(true).animate({ 'margin-top': '0px' }, 200);
+    }
+  });
+
+
+  /* ─────────────────────────────────────
+     11. FOOTER SOCIAL LINKS glow
+         jQuery .on() hover
+  ───────────────────────────────────── */
+  $('.fs-btn').on({
+    mouseenter: function () {
+      $(this).css({
+        'background': 'var(--gold)',
+        'border-color': 'var(--gold)',
+        'color': 'var(--dark)'
+      });
+    },
+    mouseleave: function () {
+      $(this).css({
+        'background': '',
+        'border-color': '',
+        'color': ''
+      });
+    }
+  });
+
+}); // end $(document).ready
+
+  </script>
+
+</body>
+</html>
